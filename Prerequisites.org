@@ -1,12 +1,9 @@
-* Mise en place
-
-Avant de commencer, clonez le dépôt qui contient le code nécessaire à
-la réalisation de ce tutoriel.
+Commencez par cloner le dépôt qui contient le code nécessaire à la
+réalisation de ce tutoriel.
 
 #+BEGIN_SRC sh
 git clone https://github.com/maximemorge/tutorielIAAgentique.git
 #+END_SRC
-
 
 * Préparer l'environnement de développement
 
@@ -17,12 +14,14 @@ permettant d'accéder à différentes API.
   python -m venv tutorielIAAgentique
 #+END_SRC
 
-Si vous utilisez un système d'exploitation POSIX, exécutez la commande suivante.
+Activez cet environnement.
+- Si vous utilisez un système d'exploitation POSIX, exécutez la commande suivante.
+
 #+BEGIN_SRC sh
 source tutorielIAAgentique/bin/activate 
 #+END_SRC
 
-Si vous utilisez Windows, exécutez la commande suivante.
+- Si vous utilisez Windows, exécutez la commande suivante.
 
 #+BEGIN_SRC sh
 tutorielIAAgentique\Scripts\activate
