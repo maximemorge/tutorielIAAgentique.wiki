@@ -9,9 +9,8 @@ La boucle /ReAct/ consiste à itérer les étapes suivantes :
    requête de l’utilisateur et détermine la prochaine action à
    effectuer. Cette étape est entièrement déléguée au LLM ;
 
-2. action. Le système appelle un outil externe (recherche web,
-   exécution de code, appel d’API, etc.) en lui fournissant les
-   paramètres appropriés ;
+2. action. Le système appelle un outil externe (appel d’API, exécution
+   de code, etc.) en lui fournissant les paramètres appropriés ;
 
 3. observation. Le résultat de l’action est récupéré puis injecté dans
    le contexte, afin d’enrichir la prochaine phase de raisonnement.
@@ -26,7 +25,7 @@ Tout d’abord, vous devez spécifier les actions qui peuvent être
 réalisées par un agent dans l’environnement durant la phase action.
 
 Ces opérations, appelées des outils (/tools/), sont implémentées dans
-le fichier [`tools.py`](../blob/main/src/tutorielIAAgentique/tools.py)
+le fichier [[`tools.py`][../blob/main/src/tutorielIAAgentique/tools.py]].
 
 [[file:atelierAgentic/src/tools.py][tools.py]]
 
