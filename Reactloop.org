@@ -26,7 +26,7 @@ Tout d'abord, vous devez spécifier les actions qui peuvent être
 réalisées par un agent dans l'environnement durant la phase action.
 Ces opérations, appelées des outils (/tools/), sont implémentées dans
 le fichier
-[[../blob/main/src/tutorielIAAgentique/tools.py][=tools.py=]]. Elles
+=[[../blob/main/src/tutorielIAAgentique/tools.py][tools.py]]=. Elles
 permettent de réaliser une recherche web, d'obtenir un article
 Wikipédia ou de réaliser un calcul.
 
@@ -40,156 +40,67 @@ aux questions suivantes :
 ** Implémentation de la boucle ReAct
 
 Afin de définir la boucle /ReAct/, les instructions
-[[../blob/main/src/tutorielIAAgentique/prompt.md][=prompt.md=]]
+=[[../blob/main/src/tutorielIAAgentique/prompt.md][prompt.md]]=
 (/prompt/) transmises au LLM pour la phase de raisonnement précisent :
 - le format des réponses attendues, afin d'analyser ces réponses et d'appeler
   les outils ;
 - les règles à suivre dans la construction de la chaîne de pensée (/thought/).
 
-Nous définissons deux fonctions simples pour récupérer les informations dans la
-réponse produite par le LLM. La première fonction renvoie un couple (nom de
-l’outil, argument) et la deuxième la partie « thought » pour suivre le
-raisonnement du LLM.
-
-#+BEGIN_SRC python
-def parse_action(text: str):
-    """Extracts tools from the LLM output."""
-    match = re.search(r'Action:\s*(\w+)\(\s*["\']?(.+?)["\']?\s*\)', text, re.DOTALL)
-    if match:
-        return match.group(1), match.group(2).strip().strip('"\'')
-    return None, None
-
-def parse_thought(text: str):
-    """Extracts thought from the LLM output."""
-    match = re.search(r"^Thought:\s*(.+)", text, flags=re.MULTILINE)
-    if match:
-        return match.group(1).strip()
-    return None
-#+END_SRC
-
-Nous pouvons alors implémenter la boucle ReAct :
-
-#+BEGIN_SRC python
-def react_agent(question: str, max_steps: int = 6) -> str:
-    """Implementation of the ReAct loop."""
-    # 1. Initial call to the LLM
-    messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": question}
-    ]
-    # 2. Iterate (with max steps)
-    for step in range(max_steps):
-        # 2.a. Get the answer
-        response = client.chat.completions.create(
-            model= "qwen/qwen3-32b",
-            # "openai/gpt-oss-120b",
-            messages=messages,
-            temperature=0,
-            seed=42,
-            max_tokens=600
-        )
-        reply = response.choices[0].message.content
-        if debug :
-            debug_print("RESPONSE", reply)
-        # 2.b. Add it to the message list
-        messages.append({'role': 'assistant', 'content': reply})
-        # 2.c. If the answer is final, return the result
-        if 'Final Answer:' in reply:
-            return reply.split('Final Answer:')[-1].strip()
-        # 2.d. Otherwise, call the tool and add the result
-        # to the messages list
-        reply_clean = re.sub(r'<think>.*?</think>', '', reply, flags=re.DOTALL).strip()
-        # filter out the tool call from the assistant's reply'
-        tool_name, tool_input = parse_action(reply)
-        if tool_name and tool_name in TOOLS:
-            observation = TOOLS[tool_name](tool_input)
-            obs_msg = f'Observation: {observation[:800]}'
-            if debug:
-                debug_print("OBSERVATION", obs_msg)
-                debug_print(f"STEP {step + 1}", f"{tool_name}({tool_input[:50]}...)")
-            messages.append({'role': 'user', 'content': obs_msg})
-        else:
-            if debug:
-                debug_print("WARNING", f"Could not parse action from reply:\n{reply}")
-            break
-    # in case the number of steps is not sufficient
-    return 'Maximum number of steps reached.'
-#+END_SRC
+Dans le fichier =[[../blob/main/src/tutorielIAAgentique/agent.py][agent.py]]=,
+- la fonction ~parse_thought(text: str)~ extrait la chaîne de pensée de
+  la réponse du LLM ;
+- la fonction ~parse_action(text: str)~ extrait le nom de
+  l'outil et l'argument de la réponse.
 
 
-*** Question 1
-
-Testez votre agent avec la question suivante :
-
-#+BEGIN_SRC txt
-What is the population of Tokyo in 2024 and how many times bigger is it compared to the population of Paris?
-#+END_SRC
-
-*** Réponse 1
-
-[[file:atelierAgentic/tests/test_react_Tokyo.py][test_react_Tokyo.py]]
-
-*** Question 2
-
-Observez la trace des Thought/Action/Observation successives. Que
-remarquez-vous ? Que pourrions-nous améliorer ?
-
-*** Réponse 2
-
-Comme, le LLM produit plusieurs Thought/Action dans une seule réponse, il faut
-utiliser stop=["---END---"]
-
-Come le regex cherche Action dans le texte complet, mais la réponse est
-tronquée, ila faut augmenter le max token.
+Dans le fichier =[[../blob/main/src/tutorielIAAgentique/agent.py][agent.py]]=,
+la fonction ~react_agent(question: str, max_steps: int = 6)~ implémente la boucle
+/ReAct/ en alternant, à chaque étape, un appel au LLM pour raisonner sur la
+question et un appel à un outil externe pour collecter une observation, jusqu'à
+obtenir une réponse finale ou atteindre le nombre maximum d'étapes.
 
 
-#+BEGIN_SRC python
-response = client.chat.completions.create(
-            model= "qwen/qwen3-32b",
-            messages=messages,
-            temperature=0,
-            seed=42,
-            max_tokens=2000,
-            stop=["---END---"]
-        )
-#+END_SRC python
+En exécutant le script
+=[[../blob/main/tests/test_react_Tokyo.py][test_react_Tokyo.py]]=
+testez votre agent avec la question suivante /What is the population
+of Tokyo in 2024 and how many times bigger is it compared to the
+population of Paris?/.
+
+Les systèmes agentiques sont non déterministes. Même à température
+nulle, le modèle peut produire des réponses légèrement différentes
+d'une exécution à l'autre en raison du parallélisme matériel et de la
+phase de réflexion interne. De plus, les outils externes tels que la
+recherche web ne garantissent pas des résultats identiques dans le
+temps.
+
+En exécutant le script
+=[[../blob/main/tests/test_react_NewYork.py][test_react_NewYork.py]]=
+testez votre agent avec la question suivante /What is the average
+height of the tallest 10 buildings in New York City?/.
 
 
-*** Question 3
+La plupart des LLM modernes ont internalisé le pattern ReAct durant la
+phase de /fine-tuning/ et tendent naturellement à enchaîner plusieurs
+/Thought/Action/ en une seule génération. C'est pourquoi le prompt
+doit explicitement leur interdire de produire plus d'une paire
+Thought/Action par réponse.
 
-Essayez la question "What is the average height of the tallest 10 buildings in
-New York City ?" Qu’est-ce qui ne marche pas ? Comment pourrions-nous le
-corriger ?
+Les LLM peuvent aussi court-circuiter certains outils. Par exemple, un
+modèle capable d'arithmétique peut calculer directement sans appeler
+calculate. Pour forcer le passage par les outils, vous pouvez ajouter
+dans le prompt : /You must never compute numerical results yourself —
+always use the calculate tool./.
 
-*** Réponse 3
+En exécutant le script
+=[[../blob/main/tests/test_react_weather.py][test_react_weather.py]]=
+testez votre agent avec la question suivante /What are the top 3 most
+visited cities in the world according to recent rankings, and what is
+the current temperature in each of them?/.
 
-Rien !!!
-
-*** Question 4 (pour aller plus loin)
-
-Essayez la question "What are the top 3 most visited cities in the world
-    according to recent rankings, " "and what is the current temperature in each
-    of them?"
-
-*** Réponse 4
-
-[[file:atelierAgentic/tests/test_react_weather.py][test_react_weather.py]]
-
-
-** 1.4 Quelques remarques
-
-La plupart des LLM modernes ont internalisé le pattern ReAct durant la phase de
-fine-tuning et tendent naturellement à enchaîner plusieurs Thought/Action en une
-seule génération. C'est pourquoi le prompt doit explicitement leur interdire de
-produire plus d'une paire Thought/Action par réponse.
-
-Les LLM peuvent aussi court-circuiter certains outils. Par exemple, un modèle
-capable d'arithmétique peut calculer directement sans appeler calculate. Pour
-forcer le passage par les outils, vous pouvez ajouter dans le prompt : "You must
-never compute numerical results yourself — always use the calculate tool.". De
-même, fetch_wikipedia attend un titre d'article exact (e.g. "Alan Turing"`) et
-non une phrase. Le prompt doit préciser ce format attendu. Au lieu de décrire
-les outils dans le prompt en texte libre, les architectures modernes utilisent
-des serveurs MCP (Model Context Protocol), qui exposent les outils sous un
-schéma JSON structuré que le LLM peut invoquer directement via le protocole,
-sans parsing regex.
+De même, =fetch_wikipedia= attend un titre d'article exact (e.g. "Alan
+Turing"`) et non une phrase. Le prompt doit préciser ce format
+attendu. Au lieu de décrire les outils dans le prompt en texte libre,
+les architectures modernes utilisent des serveurs MCP (=Model Context
+Protocol=), qui exposent les outils sous un schéma JSON structuré que
+le LLM peut invoquer directement via le protocole, sans utiliser
+d'expression régulière.
