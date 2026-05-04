@@ -56,17 +56,17 @@ d'orchestration ~workflow~ est défini à l'aide de la bibliothèque
 [[https://langchain-ai.github.io/langgraph/][/LangGraph/]].
 
 Exécutez le premier système multi-agents (SMA) implémenté dans le fichier
-[[../blob/main/src/tutorielIAAgentique/mas.py][=mas.py=]].
+[[../blob/main/src/tutorielIAAgentique/mas.py][mas.py]].
 Combien d'itérations sont déclenchées ?
 
 Dans un second SMA, qui est défini dans le fichier
-[[../blob/main/src/tutorielIAAgentique/masScore.py][=masScore.py=]],
+[[../blob/main/src/tutorielIAAgentique/masScore.py][masScore.py]],
 la fonction ~should_retry~ est modifiée pour intégrer un score de
 confiance numérique (0-10) plutôt qu'un =APPROVED=/=RETRY= binaire, et
 le critique retourne ce score dans sa réponse. Quel score obtenez-vous ?
 
 Dans un troisième SMA, qui est défini dans le fichier
-[[../blob/main/src/tutorielIAAgentique/masFactChecker.py][=masFactChecker.py=]],
+[[../blob/main/src/tutorielIAAgentique/masFactChecker.py][masFactChecker.py]],
 un nœud ~FactChecker~ est intercalé entre ~Researcher~ et ~Analyst~ :
 il vérifie les faits clés au moyen d'un second appel DuckDuckGo avant
 de les transmettre à l'analyste. Exécutez ce troisième SMA et comparez
