@@ -7,21 +7,21 @@ git clone https://github.com/maximemorge/tutorielIAAgentique.git
 
 * Préparer l'environnement de développement
 
-Créez un environnements virtuels pour installer les bibliothèques
-permettant d'accéder à différentes API.
+Créez un environnement virtuel pour installer les bibliothèques
+permettant d'accéder aux API utiles.
 
-#+BEGIN_SRC sh 
+#+BEGIN_SRC sh
   python -m venv tutorielIAAgentique
 #+END_SRC
 
-Activez cet environnement.
-- Si vous utilisez un système d'exploitation POSIX, exécutez la commande suivante.
+Pour activer cet environnement,
+- si vous utilisez un système d'exploitation POSIX, exécutez la commande suivante ;
 
 #+BEGIN_SRC sh
-source tutorielIAAgentique/bin/activate 
+source tutorielIAAgentique/bin/activate
 #+END_SRC
 
-- Si vous utilisez Windows, exécutez la commande suivante.
+- si vous utilisez Windows, exécutez la commande suivante.
 
 #+BEGIN_SRC sh
 tutorielIAAgentique\Scripts\activate
@@ -37,9 +37,9 @@ Installez les bibliothèques nécessaires à la réalisation de ce tutoriel.
   pip install langchain-groq # Intégration LangChain ↔ Groq
   pip install langchain-community # Outils tiers pour LangChain
   pip install langgraph # Framework pour construire des agents IA sous forme de graphes
-  pip install ddgs # recherche web sans clé API
+  pip install ddgs # Recherche web sans clé API
   pip install wikipedia-api # Accès à l'API Wikipédia
-  pip install sentence-transformers # Nécessaire pour manipuler une bae de donnée vectorielle 
+  pip install sentence-transformers # Nécessaire pour manipuler une base de données vectorielle
   pip install faiss-gpu # or pip install faiss-cpu
 #+END_SRC
 
@@ -49,27 +49,30 @@ Pour utiliser un modèle de langage (LLM) via la plateforme Groq,
 suivez les étapes ci-dessous :
 
 1. accédez à la section développeurs en vous rendant sur le
-   [[https://groq.com][site officiel]], puis cliquez sur Developers → Free API Keys.
+   [[https://groq.com][site officiel]], puis cliquez sur Developers → Free API Keys ;
 
-2. créer un compte ou connectez-vous avec votre compte Google ou une adresse e-mail
+2. créez un compte ou connectez-vous avec votre compte Google ou une
+   adresse e-mail ;
 
-3. générer une clé API en cliquant sur `Create API Key`, donnez un nom
+3. générer une clé API en cliquant sur =Create API Key=, donnez un nom
    explicite à votre clé et validez
 
-4. Copiez la clé
+4. copiez la clé
 
-À la racine de votre projet, créez un fichier `.env` et collez-y vos clés.
 
-Si vous utilisez un système d'exploitation POSIX, exécutez la commande suivante.
+Pour créez un fichier =.env= à la racine de votre projet et y coller vos clés :
+
+1. si vous utilisez un système d'exploitation POSIX, exécutez la commande suivante ;
 
 #+BEGIN_SRC sh
 echo "GROQ_API_KEY=gsk_MaCLE" >> .env
 #+END_SRC
 
-Si vous utilisez Windows, exécutez la commande suivante.
+2. si vous utilisez Windows, exécutez la commande suivante.
 
 #+BEGIN_SRC sh
 echo GROQ_API_KEY=gsk_MaCLE >> .env
 #+END_SRC
 
-Évitez de versionner votre fichier .env (ajoutez-le à .gitignore) pour ne pas exposer votre clé API associée à Groq.
+Attention, évitez de versionner votre fichier =.env= (ajoutez-le à
+=.gitignore=) pour ne pas exposer votre clé API associée à Groq.
