@@ -22,11 +22,11 @@ produise une réponse finale explicite, généralement sous la forme
 
 ** Implémentation des outils externes
 
-Tout d’abord, vous devez spécifier les actions qui peuvent être réalisées par
-un agent dans l’environnement durant la phase action. En IA agentique, ces
-opérations sont appelées des outils (/tools/).
+Tout d’abord, vous devez spécifier les actions qui peuvent être
+réalisées par un agent dans l’environnement durant la phase action.
 
-Vous allez définir trois outils pour votre agent :
+Ces opérations, appelées des outils (/tools/), sont implémentées dans
+le fichier [`tools.py`](../blob/main/src/tutorielIAAgentique/tools.py)
 
 [[file:atelierAgentic/src/tools.py][tools.py]]
 
