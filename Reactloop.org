@@ -19,48 +19,32 @@ Ce cycle est répété de manière itérative jusqu’à ce que le modèle
 produise une réponse finale explicite, généralement sous la forme
 =Final Answer=.
 
+
 ** Implémentation des outils externes
 
-Tout d’abord, vous devez spécifier les actions qui peuvent être
-réalisées par un agent dans l’environnement durant la phase action.
-
+Tout d'abord, vous devez spécifier les actions qui peuvent être
+réalisées par un agent dans l'environnement durant la phase action.
 Ces opérations, appelées des outils (/tools/), sont implémentées dans
-le fichier [[../blob/main/src/tutorielIAAgentique/tools.py][`tools.py`]].
+le fichier
+[[../blob/main/src/tutorielIAAgentique/tools.py][=tools.py=]]. Elles
+permettent de réaliser une recherche web, d'obtenir un article
+Wikipédia ou de réaliser un calcul.
 
-*** Question 1
+Testez ces trois outils à l'aide du script
+[[../blob/main/tests/test_tools.py][=test_tools.py=]] pour répondre
+aux questions suivantes :
+- Quelle est la taille de population du Japon en 2024 ?
+- Dans quel établissement Alan Turing a-t-il obtenu son doctorat ?
+- Combien vaut 294 / 7 ?
 
-Testez ces trois outils.
+** Implémentation de la boucle ReAct
 
-**** Question 1.1
-
-Appelez « search_web » pour connaître les récentes déclarations de Donald Trump.
-
-**** Question 1.2
-
-Appelez « fetch_wikipedia » pour connaître la date de naissance d'Alan Turing.
-
-**** Question 1.3
-
-Appelez « calculate » pour calculer 394 divisé par 7
-
-*** Réponse 1
-
-[[file:atelierAgentic/tests/test_tools.py][Correction des tests]]
-
-
-** 1.3 Implémentation de la boucle ReAct
-
-Nous allons maintenant implémenter la boucle ReAct. Tout d’abord, nous devons
-définir un prompt pour la phase « Reasoning ». Ce prompt est très important car
-il définit :
-
-- L’approche étape par étape que doit suivre le LLM.
-
--  Le format des réponses que le LLM doit construire pour que nous puissions
-  analyser ces réponses et appeler les outils.
-
-[[file:atelierAgentic/agent/prompt.md][Prompt.md]]
-
+Afin de définir la boucle /ReAct/, les instructions
+[[../blob/main/src/tutorielIAAgentique/prompt.md][=prompt.md=]]
+(/prompt/) transmises au LLM pour la phase de raisonnement précisent :
+- le format des réponses attendues, afin d'analyser ces réponses et d'appeler
+  les outils ;
+- les règles à suivre dans la construction de la chaîne de pensée (/thought/).
 
 Nous définissons deux fonctions simples pour récupérer les informations dans la
 réponse produite par le LLM. La première fonction renvoie un couple (nom de
