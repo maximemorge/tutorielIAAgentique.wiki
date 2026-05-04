@@ -65,9 +65,9 @@ obtenir une réponse finale ou atteindre le nombre maximum d'étapes.
 
 En exécutant le script
 [[../blob/main/tests/test_react_Tokyo.py][test_react_Tokyo.py]]
-testez votre agent avec la question suivante /What is the population
+testez votre agent avec la question suivante : What is the population
 of Tokyo in 2024 and how many times bigger is it compared to the
-population of Paris?/.
+population of Paris?
 
 Les systèmes agentiques sont non déterministes. Même à température
 nulle, le modèle peut produire des réponses légèrement différentes
@@ -78,27 +78,27 @@ temps.
 
 En exécutant le script
 [[../blob/main/tests/test_react_NewYork.py][test_react_NewYork.py]]
-testez votre agent avec la question suivante /What is the average
-height of the tallest 10 buildings in New York City?/.
+testez votre agent avec la question suivante : What is the average
+height of the tallest 10 buildings in New York City?
 
 
 La plupart des LLM modernes ont internalisé le pattern ReAct durant la
 phase de /fine-tuning/ et tendent naturellement à enchaîner plusieurs
-/Thought/Action/ en une seule génération. C'est pourquoi le prompt
+/Thought-Action/ en une seule génération. C'est pourquoi le prompt
 doit explicitement leur interdire de produire plus d'une paire
 Thought/Action par réponse.
 
 Les LLM peuvent aussi court-circuiter certains outils. Par exemple, un
 modèle capable d'arithmétique peut calculer directement sans appeler
 calculate. Pour forcer le passage par les outils, vous pouvez ajouter
-dans le prompt : /You must never compute numerical results yourself —
-always use the calculate tool./.
+dans le prompt : You must never compute numerical results yourself —
+always use the calculate tool.
 
 En exécutant le script
 [[../blob/main/tests/test_react_weather.py][test_react_weather.py]]
-testez votre agent avec la question suivante /What are the top 3 most
+testez votre agent avec la question suivante : What are the top 3 most
 visited cities in the world according to recent rankings, and what is
-the current temperature in each of them?/.
+the current temperature in each of them?
 
 De même, =fetch_wikipedia= attend un titre d'article exact (e.g. "Alan
 Turing"`) et non une phrase. Le prompt doit préciser ce format
