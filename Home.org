@@ -12,7 +12,7 @@ résoudre des tâches complexes à partir de requêtes utilisateur.
 * Avertissement
 
 En amont du tutoriel, vous pouvez préparer votre machine en suivant
-les instructions disponibles [[Prerequisites.org][ici]].
+les instructions disponibles [[wiki/Prerequisites.org][ici]].
 
 * Contexte
 
