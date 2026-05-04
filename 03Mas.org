@@ -4,8 +4,7 @@ Nous adoptons ici une approche multi-agents avec des agents
 spécialistes : un agent chargé de l'orchestration délègue les
 opérations, d'autres agents exécutent les actions, et un agent
 critique valide le résultat. Ce pipeline peut être implémenté à l'aide
-de la bibliothèque [[https://langchain-ai.github.io/langgraph/][/LangGraph/]].
-
+de la bibliothèque [[https://langchain-ai.github.io/langgraph/][LangGraph]].
 
 ** Architecture
 
@@ -22,3 +21,53 @@ Le diagramme ci-dessus illustre le plan de l’orchestrateur :
    de l'utilisateur.
 
 #+HTML: <img src="https://raw.githubusercontent.com/maximemorge/tutorielIAAgentique/main/architecture.png" alt="Architecture du pipeline multi-agents"/>
+
+
+Le premier Système Multi-Agents (SMA) est implémenté dans le fichier
+[[../blob/main/src/tutorielIAAgentique/mas.py][mas.py]].
+
+
+** Communication inter-agents
+
+La structure de données =AgentState= représente l’état global du
+système à la manière dun modèle de « tableau noir » (/blackboard/).
+
+Le SMA est composé de 5 agents spécialistes :
+
+- l'*orchestrateur* décompose la question initiale en tâches pour les
+  agents suivants ;
+
+- le *chercheur* collecte des faits via DuckDuckGo et les soumet au
+  LLM enrichi de ce contexte ;
+
+- l'*analyste* raisonne sur ces faits pour
+  produire une analyse approfondie ; 
+
+- Le *critique* évalue la qualité factuelle et la rigueur de
+  l'analyse, et retourne soit =APPROVED= soit =RETRY= accompagné
+  d'instructions correctives ;
+
+- le *synthétiseur* produit la réponse finale structurée à destination
+  de l'utilisateur.
+
+La fonction de routage ~should_retry~ relance le processus ou demande
+une synthèse selon la valeur retournée par l'agent critique. Le schéma
+d'orchestration ~workflow~ est défini à l'aide de la bibliothèque
+[[https://langchain-ai.github.io/langgraph/][/LangGraph/]].
+
+Exécutez le premier système multi-agents (SMA) implémenté dans le fichier
+[[../blob/main/src/tutorielIAAgentique/mas.py][=mas.py=]].
+Combien d'itérations sont déclenchées ?
+
+Dans un second SMA, qui est défini dans le fichier
+[[../blob/main/src/tutorielIAAgentique/masScore.py][=masScore.py=]],
+la fonction ~should_retry~ est modifiée pour intégrer un score de
+confiance numérique (0-10) plutôt qu'un =APPROVED=/=RETRY= binaire, et
+le critique retourne ce score dans sa réponse. Quel score obtenez-vous ?
+
+Dans un troisième SMA, qui est défini dans le fichier
+[[../blob/main/src/tutorielIAAgentique/masFactChecker.py][=masFactChecker.py=]],
+un nœud ~FactChecker~ est intercalé entre ~Researcher~ et ~Analyst~ :
+il vérifie les faits clés au moyen d'un second appel DuckDuckGo avant
+de les transmettre à l'analyste. Exécutez ce troisième SMA et comparez
+les résultats obtenus.
