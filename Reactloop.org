@@ -25,9 +25,7 @@ Tout d’abord, vous devez spécifier les actions qui peuvent être
 réalisées par un agent dans l’environnement durant la phase action.
 
 Ces opérations, appelées des outils (/tools/), sont implémentées dans
-le fichier [[`tools.py`][../blob/main/src/tutorielIAAgentique/tools.py]].
-
-[[file:atelierAgentic/src/tools.py][tools.py]]
+le fichier [[../blob/main/src/tutorielIAAgentique/tools.py][`tools.py`]].
 
 *** Question 1
 
