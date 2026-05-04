@@ -26,12 +26,12 @@ Tout d'abord, vous devez spécifier les actions qui peuvent être
 réalisées par un agent dans l'environnement durant la phase action.
 Ces opérations, appelées des outils (/tools/), sont implémentées dans
 le fichier
-=[[../blob/main/src/tutorielIAAgentique/tools.py][tools.py]]=. Elles
+[[../blob/main/src/tutorielIAAgentique/tools.py][tools.py]]. Elles
 permettent de réaliser une recherche web, d'obtenir un article
 Wikipédia ou de réaliser un calcul.
 
 Testez ces trois outils à l'aide du script
-[[../blob/main/tests/test_tools.py][=test_tools.py=]] pour répondre
+[[../blob/main/tests/test_tools.py][test_tools.py]] pour répondre
 aux questions suivantes :
 - Quelle est la taille de population du Japon en 2024 ?
 - Dans quel établissement Alan Turing a-t-il obtenu son doctorat ?
@@ -40,20 +40,20 @@ aux questions suivantes :
 ** Implémentation de la boucle ReAct
 
 Afin de définir la boucle /ReAct/, les instructions
-=[[../blob/main/src/tutorielIAAgentique/prompt.md][prompt.md]]=
+[[../blob/main/src/tutorielIAAgentique/prompt.md][prompt.md]]
 (/prompt/) transmises au LLM pour la phase de raisonnement précisent :
 - le format des réponses attendues, afin d'analyser ces réponses et d'appeler
   les outils ;
 - les règles à suivre dans la construction de la chaîne de pensée (/thought/).
 
-Dans le fichier =[[../blob/main/src/tutorielIAAgentique/agent.py][agent.py]]=,
+Dans le fichier [[../blob/main/src/tutorielIAAgentique/agent.py][agent.py]],
 - la fonction ~parse_thought(text: str)~ extrait la chaîne de pensée de
   la réponse du LLM ;
 - la fonction ~parse_action(text: str)~ extrait le nom de
   l'outil et l'argument de la réponse.
 
 
-Dans le fichier =[[../blob/main/src/tutorielIAAgentique/agent.py][agent.py]]=,
+Dans le fichier [[../blob/main/src/tutorielIAAgentique/agent.py][agent.py]],
 la fonction ~react_agent(question: str, max_steps: int = 6)~ implémente la boucle
 /ReAct/ en alternant, à chaque étape, un appel au LLM pour raisonner sur la
 question et un appel à un outil externe pour collecter une observation, jusqu'à
@@ -61,7 +61,7 @@ obtenir une réponse finale ou atteindre le nombre maximum d'étapes.
 
 
 En exécutant le script
-=[[../blob/main/tests/test_react_Tokyo.py][test_react_Tokyo.py]]=
+[[../blob/main/tests/test_react_Tokyo.py][test_react_Tokyo.py]]
 testez votre agent avec la question suivante /What is the population
 of Tokyo in 2024 and how many times bigger is it compared to the
 population of Paris?/.
@@ -74,7 +74,7 @@ recherche web ne garantissent pas des résultats identiques dans le
 temps.
 
 En exécutant le script
-=[[../blob/main/tests/test_react_NewYork.py][test_react_NewYork.py]]=
+[[../blob/main/tests/test_react_NewYork.py][test_react_NewYork.py]]
 testez votre agent avec la question suivante /What is the average
 height of the tallest 10 buildings in New York City?/.
 
@@ -92,7 +92,7 @@ dans le prompt : /You must never compute numerical results yourself —
 always use the calculate tool./.
 
 En exécutant le script
-=[[../blob/main/tests/test_react_weather.py][test_react_weather.py]]=
+[[../blob/main/tests/test_react_weather.py][test_react_weather.py]]
 testez votre agent avec la question suivante /What are the top 3 most
 visited cities in the world according to recent rankings, and what is
 the current temperature in each of them?/.
