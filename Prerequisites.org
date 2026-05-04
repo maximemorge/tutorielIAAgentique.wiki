@@ -45,7 +45,7 @@ Rendez-vous sur [groq.com](https://groq.com) et suivez ces étapes :
 À la racine de votre projet, créez un fichier `.env` et collez-y vos clés.
 Pour un système POSIX :
 #+BEGIN_SRC sh
-echo "GROQ_API_KEY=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" >> .env
+echo "GROQ_API_KEY=gsk_MaCLE" >> .env
 #+END_SRC
 
 Ne versionnez jamais ce fichier pour ne pas exposer vos clés :
