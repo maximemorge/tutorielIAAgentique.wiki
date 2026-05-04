@@ -13,7 +13,7 @@ résoudre des tâches complexes à partir de requêtes utilisateur.
 
 En amont du tutoriel, vous pouvez préparer votre machine en suivant
 les instructions disponibles
-[[https://github.com/maximemorge/tutorielIAAgentique/wiki/Prerequisites][ici]].
+[[https://github.com/maximemorge/tutorielIAAgentique/wiki/01Prerequisites][ici]].
 
 * Contexte
 
