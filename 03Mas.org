@@ -21,4 +21,5 @@ Le diagramme ci-dessus illustre le plan de l’orchestrateur :
 5. le *synthétiseur* produit la réponse finale approuvée à destination
    de l'utilisateur.
 
-![Architecture du pipeline multi-agents](architecture.png)
+![Architecture du pipeline multi-agents](https://raw.githubusercontent.com/tutorielIAAgentique/blob/main/architecture.png)
+
