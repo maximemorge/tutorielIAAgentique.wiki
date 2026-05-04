@@ -28,7 +28,7 @@ qui ne sont pas spécialistes du domaine de l'IA agentique.
 
 * Avertissement
 
-En amont du tutoriel, vous pouvez préparer votre machine en suivant les instructions disponibles [ici](Prerequisites.org).
+En amont du tutoriel, vous pouvez préparer votre machine en suivant les instructions disponibles [[ici][Prerequisites.org]].
 
 * Orateurs
 
