@@ -1,4 +1,4 @@
-* Implémentation de la boucle ReAct
+* Mise en euvre de la boucle ReAct
 
 Dans cette partie, vous allez implémenter une boucle *ReAct*
 (/Reasoning/ + /Acting/), un schéma central en IA agentique.
@@ -20,7 +20,7 @@ produise une réponse finale explicite, généralement sous la forme
 =Final Answer=.
 
 
-** Implémentation des outils externes
+** Implémenter les outils
 
 Tout d'abord, vous devez spécifier les actions qui peuvent être
 réalisées par un agent dans l'environnement durant la phase action.
@@ -30,6 +30,8 @@ le fichier
 permettent de réaliser une recherche web, d'obtenir un article
 Wikipédia ou de réaliser un calcul.
 
+** Tester les outils
+
 Testez ces trois outils à l'aide du script
 [[../blob/main/tests/test_tools.py][test_tools.py]] pour répondre
 aux questions suivantes :
@@ -37,7 +39,7 @@ aux questions suivantes :
 - Dans quel établissement Alan Turing a-t-il obtenu son doctorat ?
 - Combien vaut 294 / 7 ?
 
-** Implémentation de la boucle ReAct
+** Implémenter la boucle ReAct
 
 Afin de définir la boucle /ReAct/, les instructions
 [[../blob/main/src/tutorielIAAgentique/prompt.md][prompt.md]]
@@ -59,6 +61,7 @@ la fonction ~react_agent(question: str, max_steps: int = 6)~ implémente la bouc
 question et un appel à un outil externe pour collecter une observation, jusqu'à
 obtenir une réponse finale ou atteindre le nombre maximum d'étapes.
 
+** Tester la boucle ReAct
 
 En exécutant le script
 [[../blob/main/tests/test_react_Tokyo.py][test_react_Tokyo.py]]
