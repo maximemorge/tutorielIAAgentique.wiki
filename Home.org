@@ -1,5 +1,5 @@
-IA Agentique – construire une orchestration de LLM pour de la recherche et de la
-synthèse automatique
+IA Agentique – construire une orchestration de LLM pour la recherche et la
+synthèse d'information
 
 * Tutoriel IA Agentique
 
@@ -12,7 +12,7 @@ résoudre des tâches complexes à partir de requêtes utilisateur.
 * Avertissement
 
 En amont du tutoriel, vous pouvez préparer votre machine en suivant
-les instructions disponibles [[ici][Prerequisites.org]].
+les instructions disponibles [[Prerequisites.org][ici]].
 
 * Contexte
 
@@ -21,16 +21,16 @@ grands modèles de langage (LLM) ne se contentent plus de répondre à
 une simple invite. Ils sont capables de percevoir leur environnement,
 de planifier et d’exécuter des actions en utilisant des outils
 externes, d’observer les résultats obtenus, puis d’itérer si
-nécessaire jusqu’à atteindre un objectif donné.
+nécessaire jusqu’à atteindre un objectif donné. Ce paradigme est
+aujourd’hui au cœur des systèmes d’IA modernes en production. Il
+repose notamment sur une approche multi-agents, dans laquelle
+plusieurs agents autonomes collaborent pour résoudre des tâches
+complexes. Dans ce cadre, l’utilisateur délègue des tâches à ces
+agents, qui sont capables de raisonner, de prendre des décisions et
+d’agir de manière autonome pour atteindre un objectif.
 
-Ce paradigme est aujourd’hui au cœur des systèmes d’IA modernes en
-production. Il repose notamment sur une approche multi-agents, dans
-laquelle plusieurs agents autonomes collaborent pour résoudre des
-tâches complexes. Dans ce cadre, l’utilisateur délègue des tâches à
-ces agents, qui sont capables de raisonner, de prendre des décisions
-et d’agir de manière autonome pour atteindre un objectif. Dans ce
-tutoriel, vous allez construire un système multi-agents génératifs
-capable de répondre à des requêtes complexes formulées par
+Dans ce tutoriel, vous allez construire un système multi-agents
+génératifs capable de répondre à des requêtes complexes formulées par
 l’utilisateur, en s’appuyant sur des modèles à poids ouverts et des
 API accessibles.
 
@@ -58,8 +58,8 @@ capables de traiter des tâches complexes.
 3. L'orchestration et la spécialisation des agents permet de
    coordonner plusieurs agents, chacun ayant un rôle précis.
 
-4. L'architecture acteur-critique dans laquelle un agent «~acteur~»
-   produit des réponses, tandis qu’un agent «~critique~» évalue leur
+4. L'architecture acteur-critique dans laquelle un agent « acteur »
+   produit des réponses, tandis qu’un agent « critique » évalue leur
    qualité améliore la fiabilité globale du système et permet de
    détecter certaines erreurs.
 
