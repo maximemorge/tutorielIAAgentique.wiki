@@ -36,10 +36,10 @@ Installez les bibliothèques nécessaires à la réalisation de ce tutoriel.
   pip install langchain # Framework principal pour chaîner des appels LLM
   pip install langchain-groq # Intégration LangChain ↔ Groq
   pip install langchain-community # Outils tiers pour LangChain
-  pip install langgraph #Framework pour construire des agents IA sous forme de graphes
+  pip install langgraph # Framework pour construire des agents IA sous forme de graphes
   pip install ddgs # recherche web sans clé API
   pip install wikipedia-api # Accès à l'API Wikipédia
-  pip install sentence-transformers # Nécessaire pour FAISS
+  pip install sentence-transformers # Nécessaire pour manipuler une bae de donnée vectorielle 
   pip install faiss-gpu # or pip install faiss-cpu
 #+END_SRC
 
@@ -48,7 +48,7 @@ Installez les bibliothèques nécessaires à la réalisation de ce tutoriel.
 Pour utiliser un modèle de langage (LLM) via la plateforme Groq,
 suivez les étapes ci-dessous :
 
-1. accéder à la section développeurs en vous rendant sur le
+1. accédez à la section développeurs en vous rendant sur le
    [[https://groq.com][site officiel]], puis cliquez sur Developers → Free API Keys.
 
 2. créer un compte ou connectez-vous avec votre compte Google ou une adresse e-mail
