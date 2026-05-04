@@ -1,4 +1,4 @@
-# Tutoriel IA Agentique
+* Tutoriel IA Agentique
 
 Ce tutoriel introduit les principes fondamentaux de l'IA agentique, dans
 laquelle des agents autonomes basés sur des grands modèles de langue perçoivent,
@@ -6,7 +6,7 @@ planifient et agissent dans leur environnement. Les participants apprennent à
 concevoir et implémenter un système multi-agents capable de résoudre des tâches
 complexes à partir de requêtes utilisateur.
 
-# Description
+* Description
 
 L'IA agentique est une architecture logicielle dans laquelle l'utilisateur
 délègue des tâches complexes à des agents autonomes propulsés par de grands
@@ -20,13 +20,17 @@ multi-agents génératifs capable de répondre à des requêtes complexes formul
 par l'utilisateur, à partir de modèles à poids ouverts et en utilisant des API
 ouvertes.
 
-# Public visé
+* Public visé
 
 Ce tutoriel s'adresse aux élèves-ingénieurs, étudiants de master, jeunes
 chercheurs et industriels possédant de bonnes compétences en programmation, mais
 qui ne sont pas spécialistes du domaine de l'IA agentique.
 
-# Orateurs
+* Avertissement
+
+En amont du tutoriel, vous pouvez préparer votre machine en suivant les instructions disponibles [ici](Prerequisites.org).
+
+* Orateurs
 
 - Maxime MORGE, Université Lyon 1, Polytech Lyon, LIRIS 
 - Wassila OUERDANE, CentraleSupelec, Laboratoire MICS
