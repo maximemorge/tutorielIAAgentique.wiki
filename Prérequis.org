@@ -1,0 +1,54 @@
+* Mise en place
+
+Avant de commencer, vous devez créer un environnements virtuels pour installer y les bibliothèques permettant
+d'accéder aux différentes API :
+#+BEGIN_SRC sh
+  python -m venv atelierAgentic
+#+END_SRC
+
+
+Si vous utilisez un système d'exploitation POSIX, exécutez :
+#+BEGIN_SRC sh
+source atelierAgentic/bin/activate 
+#+END_SRC
+
+Sinon exécutez sur Windows :
+#+BEGIN_SRC sh
+atelierAgentic\Scripts\activate
+#+END_SRC
+
+Installez les bibliothèques nécessaires à la réalisation de ce tutoriel :
+#+BEGIN_SRC sh
+  pip install requests # Requêtes HTTP
+  pip install python-dotenv # Chargement des variables d'environnement depuis un fichier .env
+  pip install groq # SDK Python pour l'API Groq
+  pip install langchain # Framework principal pour chaîner des appels LLM
+  pip install langchain-groq # Intégration LangChain ↔ Groq
+  pip install langchain-community # Outils tiers pour LangChain
+  pip install langgraph #Framework pour construire des agents IA sous forme de graphes
+  pip install ddgs # recherche web sans clé API
+  pip install wikipedia-api # Accès à l'API Wikipédia
+  pip install sentence-transformers # Nécessaire pour FAISS
+  pip install faiss-gpu # or pip install faiss-cpu
+#+END_SRC
+
+
+Rendez-vous sur [groq.com](https://groq.com) et suivez ces étapes :
+
+1. **Developers** → **Free API Keys**
+2. **Create an account / Login**
+   utilisez votre compte Google ou une adresse mail
+3. **Create API Key**  choisissez un nom pour votre clé
+4. **Copiez la clé** générée (elle ne sera affichée qu'une seule fois)
+
+
+À la racine de votre projet, créez un fichier `.env` et collez-y vos clés.
+Pour un système POSIX :
+#+BEGIN_SRC sh
+echo "GROQ_API_KEY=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" >> .env
+#+END_SRC
+
+Ne versionnez jamais ce fichier pour ne pas exposer vos clés :
+#+BEGIN_SRC sh
+echo ".env" >> .gitignore
+#+END_SRC
