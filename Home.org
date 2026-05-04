@@ -12,7 +12,8 @@ résoudre des tâches complexes à partir de requêtes utilisateur.
 * Avertissement
 
 En amont du tutoriel, vous pouvez préparer votre machine en suivant
-les instructions disponibles [[wiki/Prerequisites.org][ici]].
+les instructions disponibles
+[[https://github.com/maximemorge/tutorielIAAgentique/wiki/Prerequisites][ici]].
 
 * Contexte
 
