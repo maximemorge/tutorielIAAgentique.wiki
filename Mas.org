@@ -1,0 +1,24 @@
+* Approche multi-agents
+
+Nous adoptons ici une approche multi-agents avec des agents
+spécialistes : un agent chargé de l'orchestration délègue les
+opérations, d'autres agents exécutent les actions, et un agent
+critique valide le résultat. Ce pipeline peut être implémenté à l'aide
+de la bibliothèque [[https://langchain-ai.github.io/langgraph/][/LangGraph/]].
+
+
+** Architecture
+
+En partant de la requête de l’utilisateur, vous demandez à un agent
+orchestrateur de déterminer un plan de résolution.
+
+Le diagramme ci-dessus illustre le plan de l’orchestrateur :
+1. l'*orchestrateur* reçoit la question de l'utilisateur et planifie
+  les délégations ;
+2. le *chercheur* collecte les faits pertinents via les outils externes ;
+3. l'*analyste* raisonne sur ces faits pour construire une réponse ;
+4. le *critique* valide la réponse ou renvoie le chercheur en cas d'insuffisance ;
+5. le *synthétiseur* produit la réponse finale approuvée à destination
+   de l'utilisateur.
+
+[[./architecture.png][Architecure]]
