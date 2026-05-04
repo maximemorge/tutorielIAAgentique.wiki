@@ -1,8 +1,10 @@
 Commencez par cloner le dépôt qui contient le code nécessaire à la
+
 réalisation de ce tutoriel.
 
 #+BEGIN_SRC sh
 git clone https://github.com/maximemorge/tutorielIAAgentique.git
+cd tutorielIAAgentique
 #+END_SRC
 
 * Préparer l'environnement de développement
@@ -11,36 +13,37 @@ Créez un environnement virtuel pour installer les bibliothèques
 permettant d'accéder aux API utiles.
 
 #+BEGIN_SRC sh
-  python -m venv tutorielIAAgentique
+  python -m venv .venv
 #+END_SRC
 
 Pour activer cet environnement,
-- si vous utilisez un système d'exploitation POSIX, exécutez la commande suivante ;
 
+- si vous utilisez un système d'exploitation POSIX, exécutez la commande suivante ;
+  
 #+BEGIN_SRC sh
-source tutorielIAAgentique/bin/activate
+source .venv/bin/activate
 #+END_SRC
 
 - si vous utilisez Windows, exécutez la commande suivante.
-
 #+BEGIN_SRC sh
-tutorielIAAgentique\Scripts\activate
+.venv\Scripts\activate
 #+END_SRC
 
 Installez les bibliothèques nécessaires à la réalisation de ce tutoriel.
 
 #+BEGIN_SRC sh
-  pip install requests # Requêtes HTTP
-  pip install python-dotenv # Chargement des variables d'environnement depuis un fichier .env
-  pip install groq # SDK Python pour l'API Groq
-  pip install langchain # Framework principal pour chaîner des appels LLM
-  pip install langchain-groq # Intégration LangChain ↔ Groq
-  pip install langchain-community # Outils tiers pour LangChain
-  pip install langgraph # Framework pour construire des agents IA sous forme de graphes
-  pip install ddgs # Recherche web sans clé API
-  pip install wikipedia-api # Accès à l'API Wikipédia
-  pip install sentence-transformers # Nécessaire pour manipuler une base de données vectorielle
-  pip install faiss-gpu # or pip install faiss-cpu
+  pip install \
+    requests \          # Requêtes HTTP
+    python-dotenv \     # Chargement des variables d'environnement depuis un fichier .env
+    groq \              # SDK Python pour l'API Groq
+    langchain \         # Framework principal pour chaîner des appels LLM
+    langchain-groq \    # Intégration LangChain ↔ Groq
+    langchain-community \ # Outils tiers pour LangChain
+    langgraph \         # Framework pour construire des agents IA sous forme de graphes
+    duckduckgo-search \ # Recherche web sans clé API
+    wikipedia-api \     # Accès à l'API Wikipédia
+    sentence-transformers \ # Nécessaire pour manipuler une base de données vectorielle
+    faiss-cpu           # Index vectoriel (remplacer par faiss-gpu si GPU disponible)
 #+END_SRC
 
 * Invoquer un LLM avec Groq
@@ -74,5 +77,5 @@ echo "GROQ_API_KEY=gsk_MaCLE" >> .env
 echo GROQ_API_KEY=gsk_MaCLE >> .env
 #+END_SRC
 
-Attention, évitez de versionner votre fichier =.env= (ajoutez-le à
-=.gitignore=) pour ne pas exposer votre clé API associée à Groq.
+Attention ! Ne versionnez pa votre fichier =.env= (ajoutez-le à
+=.gitignore=) pour ne pas exposer votre clé API.
