@@ -1,0 +1,52 @@
+* Pour aller plus loin
+
+Un système agentique de niveau production doit maintenir une mémoire
+entre les sessions, utiliser des outils complexes et être capable de
+réflexivité sur ses propres sorties.
+
+** Mémoire persistante
+
+Par rapport au SMA précédent, le fichier
+[[../blob/main/src/tutorielIAAgentique/masWithMemory.py][=masWithMemory.py=]]
+ajoute un champ =past_context= à l'état partagé. Chaque réponse finale
+est mémorisée et injectée dans le prompt du chercheur lors des requêtes
+suivantes.
+
+Exécutez ce SMA qui traite 3 requêtes successives sur un même thème et
+vérifiez que la troisième requête exploite la mémoire des deux
+premières en affichant =past_context=.
+
+** Auto-évaluation
+
+Par rapport au SMA précédent, le fichier
+[[../blob/main/src/tutorielIAAgentique/masWithMemoryAndSelfReflect.py][=masWithMemoryAndSelfReflect.py=]]
+intègre une fonction ~self_reflect~ dans le ~synthesizer_node~.
+
+Comme illustré dans la figure ci-dessous, si la moyenne des scores est
+inférieure à 2, la synthèse est renvoyée vers le chercheur pour un
+second passage complet.
+
+#+HTML: <img src="https://raw.githubusercontent.com/maximemorge/tutorielIAAgentique/main/architecture.png" alt="Architecture du pipeline multi-agents"/>
+
+Exécutez ce SMA et observez la différence de qualité par rapport au
+précédent. Avec ~self_reflect~, une réponse insuffisante (sources
+faibles, manques flagrants) déclenche un second passage complet par le
+chercheur avant d'être validée, ce qui améliore la densité factuelle.
+Sans ce mécanisme, le critique valide parfois trop tôt car il n'évalue
+que le texte brut de l'analyse et non la synthèse finale.
+L'auto-évaluation porte sur le produit fini et détecte donc les
+défauts de mise en forme et de cohérence que le critique ne perçoit
+pas.
+
+** Auto-formalisation
+
+Par rapport au SMA précédent, le fichier
+[[../blob/main/src/tutorielIAAgentique/masWithMemoryAndSelfReflectAndPython.py][=masWithMemoryAndSelfReflectAndPython.py=]]
+ajoute un outil ~execute_python(code: str) -> str~ qui exécute du code
+Python dans un sous-processus sandboxé (~subprocess.run~ avec
+~timeout=5~) et l'intègre au graphe.
+
+Exécutez ce SMA sur une question numérique et vérifiez que l'agent
+exploite l'outil ~execute_python~ pour résoudre le problème.
+
+

@@ -53,7 +53,7 @@ Le SMA est composé de 5 agents spécialistes :
 La fonction de routage ~should_retry~ relance le processus ou demande
 une synthèse selon la valeur retournée par l'agent critique. Le schéma
 d'orchestration ~workflow~ est défini à l'aide de la bibliothèque
-[[https://langchain-ai.github.io/langgraph/][/LangGraph/]].
+[[https://langchain-ai.github.io/langgraph/][LangGraph]].
 
 Exécutez le premier système multi-agents (SMA) implémenté dans le fichier
 [[../blob/main/src/tutorielIAAgentique/mas.py][mas.py]].
