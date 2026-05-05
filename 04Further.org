@@ -7,7 +7,7 @@ réflexivité sur ses propres sorties.
 ** Mémoire persistante
 
 Par rapport au SMA précédent, le fichier
-[[../blob/main/src/tutorielIAAgentique/masWithMemory.py][=masWithMemory.py=]]
+[[../blob/main/src/tutorielIAAgentique/masWithMemory.py][masWithMemory.py]]
 ajoute un champ =past_context= à l'état partagé. Chaque réponse finale
 est mémorisée et injectée dans le prompt du chercheur lors des requêtes
 suivantes.
@@ -19,14 +19,14 @@ premières en affichant =past_context=.
 ** Auto-évaluation
 
 Par rapport au SMA précédent, le fichier
-[[../blob/main/src/tutorielIAAgentique/masWithMemoryAndSelfReflect.py][=masWithMemoryAndSelfReflect.py=]]
+[[../blob/main/src/tutorielIAAgentique/masWithMemoryAndSelfReflect.py][masWithMemoryAndSelfReflect.py]]
 intègre une fonction ~self_reflect~ dans le ~synthesizer_node~.
 
 Comme illustré dans la figure ci-dessous, si la moyenne des scores est
 inférieure à 2, la synthèse est renvoyée vers le chercheur pour un
 second passage complet.
 
-#+HTML: <img src="https://raw.githubusercontent.com/maximemorge/tutorielIAAgentique/main/architecture.png" alt="Architecture du pipeline multi-agents"/>
+#+HTML: <img src="https://raw.githubusercontent.com/maximemorge/tutorielIAAgentique/main/architectureEtendu.png" alt="Architecture du pipeline multi-agents"/>
 
 Exécutez ce SMA et observez la différence de qualité par rapport au
 précédent. Avec ~self_reflect~, une réponse insuffisante (sources
@@ -41,7 +41,7 @@ pas.
 ** Auto-formalisation
 
 Par rapport au SMA précédent, le fichier
-[[../blob/main/src/tutorielIAAgentique/masWithMemoryAndSelfReflectAndPython.py][=masWithMemoryAndSelfReflectAndPython.py=]]
+[[../blob/main/src/tutorielIAAgentique/masWithMemoryAndSelfReflectAndPython.py][masWithMemoryAndSelfReflectAndPython.py]]
 ajoute un outil ~execute_python(code: str) -> str~ qui exécute du code
 Python dans un sous-processus sandboxé (~subprocess.run~ avec
 ~timeout=5~) et l'intègre au graphe.
