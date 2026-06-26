@@ -66,5 +66,5 @@ echo "GROQ_API_KEY=gsk_MaCLE" >> .env
 echo GROQ_API_KEY=gsk_MaCLE >> .env
 #+END_SRC
 
-Attention ! Ne versionnez pa votre fichier =.env= (ajoutez-le à
+Attention ! Ne versionnez pas votre fichier =.env= (ajoutez-le à
 =.gitignore=) pour ne pas exposer votre clé API.
