@@ -73,5 +73,5 @@ de les transmettre à l'analyste. Exécutez ce troisième SMA et comparez
 les résultats obtenus.
 
 TODO 
-#+HTML: <img src="https://raw.githubusercontent.com/maximemorge/tutorielIAAgentique/main/architectureEtendue.png" alt="Architecture avancée du pipeline multi-agents"/>
+#+HTML: <img src="https://raw.githubusercontent.com/maximemorge/tutorielIAAgentique/main/architectureEtendue.pdf" alt="Architecture avancée du pipeline multi-agents"/>
 
