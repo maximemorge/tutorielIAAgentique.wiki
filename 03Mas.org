@@ -71,3 +71,7 @@ un nœud ~FactChecker~ est intercalé entre ~Researcher~ et ~Analyst~ :
 il vérifie les faits clés au moyen d'un second appel DuckDuckGo avant
 de les transmettre à l'analyste. Exécutez ce troisième SMA et comparez
 les résultats obtenus.
+
+TODO 
+#+HTML: <img src="https://raw.githubusercontent.com/maximemorge/tutorielIAAgentique/main/architectureEtendue.png" alt="Architecture avancée du pipeline multi-agents"/>
+
