@@ -31,7 +31,7 @@ second passage complet.
 Exécutez ce SMA et observez la différence de qualité par rapport au
 précédent. Avec ~self_reflect~, une réponse insuffisante (sources
 faibles, manques flagrants) déclenche un second passage complet par le
-chercheur avant d'être validée, ce qui améliore la densité factuelle.
+chercheur avant d'être validée, ce qui améliore la qualité factuelle.
 Sans ce mécanisme, le critique valide parfois trop tôt car il n'évalue
 que le texte brut de l'analyse et non la synthèse finale.
 L'auto-évaluation porte sur le produit fini et détecte donc les
@@ -41,10 +41,22 @@ pas.
 ** Auto-formalisation
 
 Par rapport au SMA précédent, le fichier
-[[../blob/main/src/tutorielIAAgentique/masWithMemoryAndSelfReflectAndPython.py][masWithMemoryAndSelfReflectAndPython.py]]
-ajoute un outil ~execute_python(code: str) -> str~ qui exécute du code
-Python dans un sous-processus sandboxé (~subprocess.run~ avec
-~timeout=5~) et l'intègre au graphe.
+[[../blob/main/src/tutorielIAAgentique/masWithPython.py][masWithPython.py]]
+conserve la mémoire, le critique et l'auto-évaluation, et ajoute un
+outil ~execute_python(code: str) -> str~ qui exécute du code Python
+dans un sous-processus sandboxé (~subprocess.run~ avec ~timeout=5~).
+Le graphe reste inchangé : lorsque la requête ou le plan contient un
+indice numérique (calcul, moyenne, écart-type, etc.), le chercheur
+lance une boucle mini-ReAct (~mini_react_coder~) qui écrit, exécute
+et corrige du code, puis place le résultat dans le champ
+=code_results= de l'état partagé, exploité par l'analyste et le
+synthétiseur.
+
+L'auto-évaluation y est par ailleurs plus exigeante : la synthèse est
+renvoyée au chercheur si la moyenne des scores est inférieure à 3,5
+(au lieu de 2). Il n'y a plus de compteur dédié =sr_retries= : ces
+nouveaux passages incrémentent le même compteur =iteration= que le
+critique, plafonné à 2.
 
 Exécutez ce SMA sur une question numérique et vérifiez que l'agent
 exploite l'outil ~execute_python~ pour résoudre le problème.
