@@ -35,6 +35,12 @@ Installez les bibliothèques nécessaires à la réalisation de ce tutoriel.
   pip install -r requirements.txt
 #+END_SRC
 
+Enfin, ajouter le répertoire contenant les outils pour le TP dans votre environnement par :
+
+#+BEGIN_SRC sh
+  pip install .
+#+END_SRC
+
 * Invoquer un LLM avec Groq
 
 Pour utiliser un modèle de langage (LLM) via la plateforme Groq,
@@ -66,5 +72,5 @@ echo "GROQ_API_KEY=gsk_MaCLE" >> .env
 echo GROQ_API_KEY=gsk_MaCLE >> .env
 #+END_SRC
 
-Attention ! Ne versionnez pa votre fichier =.env= (ajoutez-le à
+Attention ! Ne versionnez pas votre fichier =.env= (ajoutez-le à
 =.gitignore=) pour ne pas exposer votre clé API.
