@@ -46,25 +46,13 @@ pas.
 
 ** Auto-formalisation
 
-Par rapport au SMA précédent, le fichier [[../blob/main/src/tutorielIAAgentique/masWithPython.py][masWithPython.py]] conserve la
-mémoire, le critique et l'auto-évaluation, et ajoute un outil
-~execute_python(code: str, timeout: int = 5) -> str~ qui exécute du
-code Python dans un sous-processus (~subprocess.run~ avec
-~timeout=5~). Cette version, définie dans ~masWithPython.py~, est plus
-rudimentaire que l'outil ~execute_python~ du registre ~TOOLS~ de
-[[../blob/main/src/tutorielIAAgentique/tools.py][tools.py]], qui filtre en plus les instructions dangereuses (~open~,
-~subprocess~, ~socket~, etc.) avant l'exécution. Le graphe reste
-inchangé : lorsque la requête ou le plan contient un indice numérique
-(calcul, moyenne, écart-type, etc.), le chercheur lance une boucle
-mini-ReAct (~mini_react_coder~) qui écrit, exécute et corrige du code,
-puis place le résultat dans le champ =code_results= de l'état partagé,
-exploité par l'analyste et le synthétiseur.
-
-L'auto-évaluation y est par ailleurs plus exigeante : la synthèse est
-renvoyée au chercheur si la moyenne des scores est inférieure à 3,5
-(au lieu de 2). Il n'y a plus de compteur dédié =sr_retries= : ces
-nouveaux passages incrémentent le même compteur =iteration= que le
-critique, plafonné à 2.
+Par rapport au SMA précédent, le fichier [[../blob/main/src/tutorielIAAgentique/masWithPython.py][masWithPython.py]] ajoute un
+outil ~execute_python(code: str, timeout: int = 5) -> str~ qui exécute
+du code Python dans un sous-processus (de manière plus rudimentaire
+que l'outil [[../blob/main/src/tutorielIAAgentique/tools.py][tools.py]]). Le chercheur lance une boucle mini-ReAct
+(~mini_react_coder~) qui écrit, exécute et corrige du code, puis place
+le résultat dans le champ =code_results= de l'état partagé, exploité
+par l'analyste et le synthétiseur.
 
 Exécutez ce SMA sur une question numérique et vérifiez que l'agent
 exploite l'outil ~execute_python~ pour résoudre le problème.
