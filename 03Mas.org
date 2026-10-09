@@ -11,7 +11,7 @@ de la bibliothèque [[https://langchain-ai.github.io/langgraph/][LangGraph]].
 En partant de la requête de l’utilisateur, vous demandez à un agent
 orchestrateur de déterminer un plan de résolution.
 
-Le diagramme ci-dessus illustre le plan de l’orchestrateur :
+Le diagramme ci-dessous illustre le plan de l’orchestrateur :
 1. l'*orchestrateur* reçoit la question de l'utilisateur et planifie
   les délégations ;
 2. le *chercheur* collecte les faits pertinents via les outils externes ;
@@ -30,7 +30,7 @@ Le premier Système Multi-Agents (SMA) est implémenté dans le fichier
 ** Communication inter-agents
 
 La structure de données =AgentState= représente l’état global du
-système à la manière dun modèle de « tableau noir » (/blackboard/).
+système à la manière d'un modèle de « tableau noir » (/blackboard/).
 
 Le SMA est composé de 5 agents spécialistes :
 
@@ -68,9 +68,11 @@ le critique retourne ce score dans sa réponse. Quel score obtenez-vous ?
 Dans un troisième SMA, qui est défini dans le fichier
 [[../blob/main/src/tutorielIAAgentique/masFactChecker.py][masFactChecker.py]],
 un nœud ~FactChecker~ est intercalé entre ~Researcher~ et ~Analyst~ :
-il vérifie les faits clés au moyen d'un second appel DuckDuckGo avant
-de les transmettre à l'analyste. Exécutez ce troisième SMA et comparez
+il extrait de 3 à 5 affirmations clés des recherches, vérifie
+chacune d'elles par une nouvelle recherche DuckDuckGo et l'étiquette
+=CONFIRMED=, =UNCERTAIN= ou =REFUTED= avant de transmettre ce rapport
+à l'analyste. Exécutez ce troisième SMA et comparez
 les résultats obtenus.
 
-#+HTML: <img src="https://raw.githubusercontent.com/maximemorge/tutorielIAAgentique/main/architectureEtendue.png" alt="Architecture avancée du pipeline multi-agents"/>
+#+HTML: <img src="https://raw.githubusercontent.com/maximemorge/tutorielIAAgentique/main/architectureFactChecker.png" alt="Architecture du pipeline multi-agents avec vérificateur de faits"/>
 

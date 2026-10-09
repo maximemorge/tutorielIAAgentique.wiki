@@ -1,4 +1,4 @@
-* Mise en euvre de la boucle ReAct
+* Mise en œuvre de la boucle ReAct
 
 Dans cette partie, vous allez implémenter une boucle *ReAct*
 (/Reasoning/ + /Acting/), un schéma central en IA agentique.
@@ -27,12 +27,15 @@ réalisées par un agent dans l'environnement durant la phase action.
 Ces opérations, appelées des outils (/tools/), sont implémentées dans
 le fichier
 [[../blob/main/src/tutorielIAAgentique/tools.py][tools.py]]. Elles
-permettent de réaliser une recherche web, d'obtenir un article
-Wikipédia ou de réaliser un calcul.
+permettent de réaliser une recherche web (~search_web~), d'obtenir un
+article Wikipédia (~fetch_wikipedia~) ou de réaliser un calcul
+(~calculate~). Le fichier contient également un outil
+~execute_python~, qui ne sera utilisé que dans la dernière partie du
+tutoriel.
 
 ** Tester les outils
 
-Testez ces trois outils à l'aide du script
+Testez les trois premiers outils à l'aide du script
 [[../blob/main/tests/test_tools.py][test_tools.py]] pour répondre
 aux questions suivantes :
 - Quelle est la taille de population du Japon en 2024 ?
@@ -90,9 +93,10 @@ doit explicitement leur interdire de produire plus d'une paire
 
 Les LLM peuvent aussi court-circuiter certains outils. Par exemple, un
 modèle capable d'arithmétique peut calculer directement sans appeler
-~calculate~. Pour forcer le passage par les outils, vous pouvez ajouter
-dans le prompt : You must never compute numerical results yourself —
-always use the calculate tool.
+~calculate~. C'est pourquoi la règle 6 du prompt impose le passage par
+l'outil : You must never compute numerical results yourself — any
+arithmetic (...) MUST be delegated to the calculate tool via an
+Action. Retirez temporairement cette règle et observez la différence.
 
 En exécutant le script
 [[../blob/main/tests/test_react_weather.py][test_react_weather.py]]
@@ -100,8 +104,16 @@ testez votre agent avec la question suivante : What are the top 3 most
 visited cities in the world according to recent rankings, and what is
 the current temperature in each of them?
 
+Aucun outil météorologique n'est fourni à l'agent : observez comment
+il s'adapte. Selon les exécutions, il contourne la limite en
+cherchant les températures sur le web avec ~search_web~ (au risque de
+relever des valeurs obsolètes), ou il reconnaît qu'il ne peut pas
+répondre à cette partie de la question. Ce test illustre que les
+capacités d'un agent sont bornées par les outils mis à sa
+disposition.
+
 De même, =fetch_wikipedia= attend un titre d'article exact (e.g. "Alan
-Turing"`) et non une phrase. Le prompt doit préciser ce format
+Turing") et non une phrase. Le prompt doit préciser ce format
 attendu. Au lieu de décrire les outils dans le prompt en texte libre,
 les architectures modernes utilisent des serveurs MCP (=Model Context Protocol=),
 qui exposent les outils sous un schéma JSON structuré que

@@ -1,20 +1,26 @@
 * Pour aller plus loin
 
 Un système agentique de niveau production doit maintenir une mémoire
-entre les sessions, utiliser des outils complexes et être capable de
-réflexivité sur ses propres sorties.
+d'une requête à l'autre, utiliser des outils complexes et être capable
+de réflexivité sur ses propres sorties.
 
-** Mémoire persistante
+** Mémoire vectorielle
 
-Par rapport au SMA précédent, le fichier
-[[../blob/main/src/tutorielIAAgentique/masWithMemory.py][masWithMemory.py]]
-ajoute un champ =past_context= à l'état partagé. Chaque réponse finale
-est mémorisée et injectée dans le prompt du chercheur lors des requêtes
-suivantes.
+Par rapport au premier SMA ([[../blob/main/src/tutorielIAAgentique/mas.py][mas.py]], sans vérificateur de faits ni
+score), le fichier [[../blob/main/src/tutorielIAAgentique/masWithMemory.py][masWithMemory.py]] ajoute une mémoire vectorielle
+(~AgentMemory~, index FAISS). Le synthétiseur y mémorise chaque couple
+question/réponse finale ; au début de chaque requête, le chercheur
+récupère les interactions passées les plus proches sémantiquement
+(~past_context~, tronqué à 600 caractères) et les injecte dans son
+prompt.
+
+Cette mémoire est conservée en mémoire vive : elle persiste entre les
+requêtes d'une même exécution, mais pas d'une exécution du script à
+l'autre (l'index FAISS n'est pas sauvegardé sur disque).
 
 Exécutez ce SMA qui traite 3 requêtes successives sur un même thème et
-vérifiez que la troisième requête exploite la mémoire des deux
-premières en affichant =past_context=.
+vérifiez, dans les blocs =MEMORY CONTEXT= affichés, que la troisième
+requête exploite la mémoire des deux premières.
 
 ** Auto-évaluation
 
@@ -40,17 +46,19 @@ pas.
 
 ** Auto-formalisation
 
-Par rapport au SMA précédent, le fichier
-[[../blob/main/src/tutorielIAAgentique/masWithPython.py][masWithPython.py]]
-conserve la mémoire, le critique et l'auto-évaluation, et ajoute un
-outil ~execute_python(code: str) -> str~ qui exécute du code Python
-dans un sous-processus sandboxé (~subprocess.run~ avec ~timeout=5~).
-Le graphe reste inchangé : lorsque la requête ou le plan contient un
-indice numérique (calcul, moyenne, écart-type, etc.), le chercheur
-lance une boucle mini-ReAct (~mini_react_coder~) qui écrit, exécute
-et corrige du code, puis place le résultat dans le champ
-=code_results= de l'état partagé, exploité par l'analyste et le
-synthétiseur.
+Par rapport au SMA précédent, le fichier [[../blob/main/src/tutorielIAAgentique/masWithPython.py][masWithPython.py]] conserve la
+mémoire, le critique et l'auto-évaluation, et ajoute un outil
+~execute_python(code: str, timeout: int = 5) -> str~ qui exécute du
+code Python dans un sous-processus (~subprocess.run~ avec
+~timeout=5~). Cette version, définie dans ~masWithPython.py~, est plus
+rudimentaire que l'outil ~execute_python~ du registre ~TOOLS~ de
+[[../blob/main/src/tutorielIAAgentique/tools.py][tools.py]], qui filtre en plus les instructions dangereuses (~open~,
+~subprocess~, ~socket~, etc.) avant l'exécution. Le graphe reste
+inchangé : lorsque la requête ou le plan contient un indice numérique
+(calcul, moyenne, écart-type, etc.), le chercheur lance une boucle
+mini-ReAct (~mini_react_coder~) qui écrit, exécute et corrige du code,
+puis place le résultat dans le champ =code_results= de l'état partagé,
+exploité par l'analyste et le synthétiseur.
 
 L'auto-évaluation y est par ailleurs plus exigeante : la synthèse est
 renvoyée au chercheur si la moyenne des scores est inférieure à 3,5

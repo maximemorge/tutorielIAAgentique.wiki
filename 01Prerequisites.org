@@ -1,5 +1,4 @@
 Commencez par cloner le dépôt qui contient le code nécessaire à la
-
 réalisation de ce tutoriel.
 
 #+BEGIN_SRC sh
@@ -35,11 +34,13 @@ Installez les bibliothèques nécessaires à la réalisation de ce tutoriel.
   pip install -r requirements.txt
 #+END_SRC
 
-Enfin, ajouter le répertoire contenant les outils pour le TP dans votre environnement par :
+Enfin, installez en mode éditable le paquet contenant les outils du TP
+dans votre environnement :
 
 #+BEGIN_SRC sh
-  pip install .
+  pip install -e .
 #+END_SRC
+
 
 * Invoquer un LLM avec Groq
 
@@ -58,7 +59,9 @@ suivez les étapes ci-dessous :
 4. copiez la clé
 
 
-Pour créez un fichier =.env= à la racine de votre projet et y coller vos clés :
+Pour créer un fichier =.env= à la racine de votre projet et y coller
+votre clé (vous pouvez aussi copier le modèle =.env.example= en
+=.env= et le compléter) :
 
 1. si vous utilisez un système d'exploitation POSIX, exécutez la commande suivante ;
 
@@ -72,5 +75,5 @@ echo "GROQ_API_KEY=gsk_MaCLE" >> .env
 echo GROQ_API_KEY=gsk_MaCLE >> .env
 #+END_SRC
 
-Attention ! Ne versionnez pas votre fichier =.env= (ajoutez-le à
-=.gitignore=) pour ne pas exposer votre clé API.
+Attention ! Ne versionnez pas votre fichier =.env= (il est déjà
+exclu par le =.gitignore= du dépôt) pour ne pas exposer votre clé API.

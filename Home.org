@@ -73,10 +73,9 @@ génératifs capable de perception et d’action.
 |------------+---------------------------+------------------------+---------------------------|
 | API        | Utilisation               | Limites                | URL                       |
 |------------+---------------------------+------------------------+---------------------------|
-| Groq       | LLM (openai/gpt-oss-120b) | 1000 requêtes/jour/clé | https://groq.com          |
-| DuckDuckGo | Recherce web              | aucune                 | https://duckduckgo.com    |
+| Groq       | LLM (qwen/qwen3.8-27b)    | 1000 requêtes/jour/clé | https://groq.com          |
+| DuckDuckGo | Recherche web             | aucune                 | https://duckduckgo.com    |
 | Wikipedia  | Articles Wikipedia        | aucune                 | https://www.wikipedia.org |
-| Open-Meteo | Relevé météorologique     | 10 000 appel/jour      | https://open-meteo.com    |
 |------------+---------------------------+------------------------+---------------------------|
 
 
